@@ -2,7 +2,18 @@
 
 Personal-AI starter kit — declarative fleet management for [Hermes Agent](https://github.com/NousResearch/hermes-agent), preconfigured for a single user running on a Hostinger VPS.
 
-This is a **template repo**. Click "Use this template" on GitHub to create your own copy, then follow `SETUP.md` (or just point your Claude Code at this repo and say "bootstrap my Hermes agent" — see "Skill-driven setup" below).
+This is a **template repo**. Click "Use this template" on GitHub to create your own copy, then follow the 4-step playbook below (or `SETUP.md` for the long form).
+
+## Quick start: 4 steps to a live agent
+
+1. **Provision a Hostinger VPS** using the **Hermes Agent** Docker Compose Catalog template. *Not* a bare Ubuntu/Debian VPS — the entire pattern in this starter is built on top of Hostinger's bundled `ghcr.io/hostinger/hvps-hermes-agent:latest` image. (~$5/mo plan is sufficient.)
+2. **Use this template** — click "Use this template" on this repo's GitHub page, name your repo, make it private, and clone it locally.
+3. **Open Claude Code in the clone** and say *"bootstrap my Hermes agent"*. Claude auto-discovers the skill at `.claude/skills/hermes-fleet-setup/SKILL.md` and walks you through SSH verification, a SOUL.md interview to define your agent's identity, persona rendering, `lib/apply.sh`, and OAuth login.
+4. **Wire up Telegram** — create a bot with `@BotFather`, paste the token into your agent's web TUI via `hermes auth add telegram`. DM your bot.
+
+You're live. To evolve from here — add specialists, change tone, upgrade Hermes — keep talking to Claude in the same repo; the skill stays applicable for the entire lifecycle.
+
+If you'd rather drive each step manually, `SETUP.md` has the same flow with explicit commands and no Claude required.
 
 ## What you get out of the box
 
@@ -20,17 +31,17 @@ This is a **template repo**. Click "Use this template" on GitHub to create your 
 - No secrets. Admin credentials and bot tokens are passed via env vars at apply time.
 - No personal content from previous setups. The persona files are templates with placeholders — your Claude Code (or you) fills them in during setup.
 
-## Skill-driven setup (recommended)
+## What the bootstrap skill does inside a session
 
-This repo ships with a Claude Code skill at `.claude/skills/hermes-fleet-setup/SKILL.md`. When you run Claude Code in your clone of this repo and say something like "bootstrap my Hermes agent" or "give my agent a soul", Claude reads the skill and walks you through the entire setup interactively — including:
+When you do step 3 of the quick start — "open Claude Code and say 'bootstrap my Hermes agent'" — here's what's happening under the hood. Claude reads `.claude/skills/hermes-fleet-setup/SKILL.md` and:
 
-1. Verifying SSH access to your Hostinger VPS.
-2. Conducting a SOUL.md interview (10–15 questions to elicit your agent's identity, values, tools, and tone preferences).
-3. Rendering the persona templates with your answers and committing them.
-4. Running the apply, OAuth login, and Telegram setup.
-5. Coming back later to add specialists, upgrade Hermes, etc.
+1. Verifies SSH access to your Hostinger VPS and adds it to `inventory.yaml`.
+2. Conducts a SOUL.md interview: ~15 questions about your name, the agent's name and role, values, philosophies, proactivity, tone, decision-making, privacy, scope, external systems (Obsidian/Notion/etc.), output preferences, and which specialists you want.
+3. Renders the persona templates in `templates/persona/` against your answers and commits them to `agents/<your-agent>/`.
+4. Runs `lib/apply.sh` (provisioning the container, side-loading Hermes at the pinned SHA, applying config), `lib/oauth_login.sh` (model-provider login through an SSH tunnel), and points you at `@BotFather` for Telegram.
+5. Stays applicable across future sessions — "add a `code` specialist", "upgrade Hermes", "decommission this agent" all keep using the same skill.
 
-If you'd rather drive the setup manually, `SETUP.md` has the same playbook in human-runnable form.
+The skill defers to `docs/RUNBOOK.md` for procedures and `docs/CUSTOMIZATION.md` for the interview questions, so you can read either of those directly if you'd rather not interact through Claude.
 
 ## Quick reference (after setup)
 
