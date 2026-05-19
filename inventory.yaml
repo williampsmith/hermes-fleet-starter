@@ -1,0 +1,29 @@
+# Hosts and agents managed from this repo.
+#
+# This file is the source of truth for which agents exist, where they live, and
+# what they're for. lib/apply.sh, lib/doctor.sh, lib/oauth_login.sh, and
+# lib/new_agent.sh all consume it.
+#
+# When you scaffold your first host + agent (see SETUP.md or the
+# hermes-fleet-setup skill), this file will be populated. Until then, both
+# blocks are empty.
+#
+# Schema example:
+#
+#   hosts:
+#     my-vps-1:
+#       ssh: root@123.45.67.89
+#       type: hostinger-vps
+#       docker_root: /docker
+#       traefik_host: srv1234567.hstgr.cloud
+#
+#   agents:
+#     assistant:
+#       host: my-vps-1
+#       role: primary
+#       capabilities: [telegram, kanban, memory]
+#       grok: true
+
+hosts: {}
+
+agents: {}

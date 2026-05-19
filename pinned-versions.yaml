@@ -1,0 +1,34 @@
+# Single source of truth for which Hermes version every agent runs.
+#
+# To upgrade Hermes everywhere:
+#   1. Bump the `sha` below.
+#   2. Run `lib/apply.sh <agent>` (or push to main if CI is wired up).
+#
+# To roll back: revert the commit and re-apply.
+
+hermes:
+  repo: https://github.com/NousResearch/hermes-agent
+  # Currently pinned to main HEAD as of 2026-05-15, includes xai-oauth fix #26666.
+  sha: 9818b9a1
+  # Python extras to install in the side-loaded venv. Keeping this aligned with
+  # the dependency set the upstream Docker image ships eagerly avoids surprise
+  # ModuleNotFoundError at gateway startup.
+  extras:
+    - all
+    - messaging
+    - edge-tts
+    - voice
+    - cli
+    - pty
+    - anthropic
+    - exa
+    - firecrawl
+    - parallel-web
+    - fal
+    - honcho
+
+# OAuth loopback callback ports per provider. lib/oauth_login.sh uses these
+# to set up the relay + ssh-forward.
+oauth:
+  ports:
+    xai-oauth: 56121

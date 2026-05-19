@@ -1,0 +1,24 @@
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local-only artifacts; secrets live in GitHub Actions secrets, never in repo.
+.env
+.env.*
+!.env.template
+**/.env
+
+# Python (in case we add helper scripts here)
+__pycache__/
+*.pyc
+.venv/
+
+# Editor caches
+.idea/
+.vscode/
+
+# Local snapshots / scratch
+scratch/
+*.tgz
+*.tar.gz
